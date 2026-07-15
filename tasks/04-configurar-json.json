@@ -1,0 +1,25 @@
+{
+  "id": "04-configurar-json",
+  "instruction": "Edita config.json para dejar environment='production' y debug=false, manteniendo un JSON valido.",
+  "initial_files": {
+    "config.json": "{\n  \"environment\": \"dev\",\n  \"debug\": true\n}\n"
+  },
+  "max_steps": 8,
+  "verifiers": [
+    {
+      "type": "json_keys",
+      "file": "config.json",
+      "expected": {
+        "environment": "production",
+        "debug": false
+      }
+    }
+  ],
+  "reference_solution": [
+    {
+      "action": "write_file",
+      "path": "config.json",
+      "content": "{\n  \"environment\": \"production\",\n  \"debug\": false\n}\n"
+    }
+  ]
+}

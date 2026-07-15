@@ -1,0 +1,26 @@
+{
+  "id": "03-arreglar-script",
+  "instruction": "El script saludo.py tiene un error de sintaxis (falta el ':' en la definicion de la funcion). Arreglalo para que corra e imprima 'hola mundo'.",
+  "initial_files": {
+    "saludo.py": "def main()\n    print('hola mundo')\n\n\nmain()\n"
+  },
+  "max_steps": 8,
+  "verifiers": [
+    {
+      "type": "script_runs",
+      "file": "saludo.py",
+      "expected_stdout": "hola mundo"
+    }
+  ],
+  "reference_solution": [
+    {
+      "action": "read_file",
+      "path": "saludo.py"
+    },
+    {
+      "action": "write_file",
+      "path": "saludo.py",
+      "content": "def main():\n    print('hola mundo')\n\n\nmain()\n"
+    }
+  ]
+}

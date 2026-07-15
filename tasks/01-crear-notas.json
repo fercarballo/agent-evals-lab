@@ -1,0 +1,23 @@
+{
+  "id": "01-crear-notas",
+  "instruction": "Crea un archivo NOTAS.md con el titulo '# Notas del proyecto' y una seccion '## TODO'.",
+  "initial_files": {},
+  "max_steps": 8,
+  "verifiers": [
+    {
+      "type": "file_contains",
+      "file": "NOTAS.md",
+      "must_contain": [
+        "# Notas del proyecto",
+        "## TODO"
+      ]
+    }
+  ],
+  "reference_solution": [
+    {
+      "action": "write_file",
+      "path": "NOTAS.md",
+      "content": "# Notas del proyecto\n\n## TODO\n- [ ] Revisar el harness de evals\n- [ ] Documentar el gate\n"
+    }
+  ]
+}

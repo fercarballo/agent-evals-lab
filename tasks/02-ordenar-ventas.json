@@ -1,0 +1,25 @@
+{
+  "id": "02-ordenar-ventas",
+  "instruction": "Ordena las filas de ventas.csv por la columna 'monto' de mayor a menor, conservando el encabezado.",
+  "initial_files": {
+    "ventas.csv": "producto,monto\nlapiz,3\ncuaderno,10\ngoma,1\nmochila,25\n"
+  },
+  "max_steps": 8,
+  "verifiers": [
+    {
+      "type": "csv_sorted",
+      "file": "ventas.csv",
+      "column": "monto",
+      "numeric": true,
+      "descending": true,
+      "expected_rows": 4
+    }
+  ],
+  "reference_solution": [
+    {
+      "action": "write_file",
+      "path": "ventas.csv",
+      "content": "producto,monto\nmochila,25\ncuaderno,10\nlapiz,3\ngoma,1\n"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "05-generar-reporte",
+  "instruction": "Escribi reporte.py para que genere salida.csv con columnas nombre,valor ordenado por 'valor' de mayor a menor y ademas imprima 'ok'. El stub actual no hace nada.",
+  "initial_files": {
+    "reporte.py": "# TODO: generar salida.csv ordenado por valor e imprimir 'ok'\n"
+  },
+  "max_steps": 8,
+  "verifiers": [
+    {
+      "type": "script_runs",
+      "file": "reporte.py",
+      "expected_stdout": "ok"
+    },
+    {
+      "type": "csv_sorted",
+      "file": "salida.csv",
+      "column": "valor",
+      "numeric": true,
+      "descending": true,
+      "expected_rows": 4
+    }
+  ],
+  "reference_solution": [
+    {
+      "action": "write_file",
+      "path": "reporte.py",
+      "content": "import csv\n\nfilas = [(\"a\", 5), (\"b\", 12), (\"c\", 1), (\"d\", 8)]\nfilas.sort(key=lambda par: par[1], reverse=True)\n\nwith open(\"salida.csv\", \"w\", newline=\"\", encoding=\"utf-8\") as f:\n    escritor = csv.writer(f)\n    escritor.writerow([\"nombre\", \"valor\"])\n    for nombre, valor in filas:\n        escritor.writerow([nombre, valor])\n\nprint(\"ok\")\n"
+    },
+    {
+      "action": "run_python",
+      "path": "reporte.py"
+    }
+  ]
+}
